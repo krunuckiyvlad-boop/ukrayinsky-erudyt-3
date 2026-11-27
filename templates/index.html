@@ -1,16 +1,87 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+  <meta name="theme-color" content="#5a351c">
   <title>Український Ерудит</title>
   <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" defer></script>
+  <script src="/static/script.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>Український Ерудит</h1>
-    <p>Створення повної гри триває.</p>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">УЕ</span><span>Український Ерудит</span></div>
+    <button id="soundBtn" class="icon-btn" title="Звук">🔊</button>
+  </header>
+
+  <main class="app-shell">
+    <section id="lobby" class="panel lobby">
+      <div class="hero">
+        <div class="hero-badge">Онлайн</div>
+        <h1>Створіть партію</h1>
+        <p>Розкладіть українські слова разом із друзями.</p>
+      </div>
+
+      <div class="lobby-grid">
+        <div class="card">
+          <h2>Нова кімната</h2>
+          <label>Ваше ім’я<input id="playerName" maxlength="24" value="Гравець"></label>
+          <fieldset>
+            <legend>Кількість гравців</legend>
+            <div class="choice-row">
+              <label><input type="radio" name="players" value="2" checked><span>2 гравці</span></label>
+              <label><input type="radio" name="players" value="4"><span>4 гравці</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Режим часу</legend>
+            <div class="choice-row">
+              <label><input type="radio" name="timerMode" value="none" checked><span>Без таймера</span></label>
+              <label><input type="radio" name="timerMode" value="timer"><span>З таймером</span></label>
+            </div>
+          </fieldset>
+          <label id="timerMinutesWrap" class="hidden">Хвилин на партію<input id="timerMinutes" type="number" min="1" max="60" value="10"></label>
+          <button id="createRoom" class="primary-btn">Створити кімнату</button>
+        </div>
+
+        <div class="card">
+          <h2>Приєднатися</h2>
+          <label>Ваше ім’я<input id="joinName" maxlength="24" value="Гість"></label>
+          <label>Код кімнати<input id="roomCodeInput" maxlength="6" class="code-input"></label>
+          <button id="joinRoom" class="secondary-btn">Приєднатися</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="hidden">
+      <div class="room-bar">
+        <div><span>Кімната</span><button id="copyLink" class="room-code"></button></div>
+        <div id="turnIndicator" class="turn-indicator">Очікування гравців</div>
+        <div id="timerDisplay" class="timer hidden">00:00</div>
+      </div>
+
+      <div class="game-layout">
+        <aside id="playersPanel" class="players-panel card"></aside>
+
+        <div class="board-column">
+          <div id="boardWrap" class="board-wrap">
+            <div id="board" class="board" role="grid" aria-label="Ігрове поле"></div>
+          </div>
+          <div id="rack" class="rack" aria-label="Підставка гравця"></div>
+          <div class="move-actions">
+            <button id="recallBtn" class="secondary-btn">Повернути фішки</button>
+            <button id="exchangeBtn" class="secondary-btn">Обміняти</button>
+            <button id="passBtn" class="secondary-btn">Пропуск</button>
+            <button id="submitBtn" class="primary-btn">Підтвердити хід</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="moveResult" class="move-result hidden"></div>
+    </section>
   </main>
-  <script src="/static/script.js"></script>
+
+  <div id="toast" class="toast hidden"></div>
 </body>
 </html>
