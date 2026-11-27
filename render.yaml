@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: ukrayinsky-erudyt
+    name: ukrayinsky-erudyt-3
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
